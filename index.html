@@ -110,7 +110,7 @@ svg{display:block}
    Each sentence belongs to one stop of the camera. */
 const LETTER = {
   ui: 'th',                              // the page's own buttons and hints, in 'th' or 'en'
-  city:   {text: 'ปีใหม่ปีนี้'},                // the whole city, turning
+  city:   {text: 'ในวันสุดท้ายของปีนี้\nอยากจะบอกมี่ว่า'},   // the whole city, turning
   street: {text: 'ขอบคุณที่มี่ผ่านเข้ามานะ'},         // a street under the lights
   roof:   {text: 'คลังขอให้มี่มีความสุขมากๆ\nขอให้มี่เจอแต่สิ่งดีๆ', aside: '(อย่างเช่นคลัง)'},
   ending: ['Happy New Year', '2027'],
@@ -154,7 +154,7 @@ const line = (o, a, b, c, d, pop) => { // written from a to b, stays until c, go
   p.style.setProperty('--n', Math.max(...o.text.split('\n').map(t => [...t.replace(/\p{M}/gu, '')].length))); $('words').append(p); // long rows get smaller type, so they stay on one line
   lines.push(l);
 };
-line(LETTER.city, .165, .245, .315, .35); line(LETTER.street, .455, .56, .608, .64); line(LETTER.roof, .755, .825, .945, .975, .855);
+line(LETTER.city, .165, .270, .315, .35); line(LETTER.street, .455, .56, .608, .64); line(LETTER.roof, .755, .825, .945, .975, .855);
 let said; const speak = p => {
   const key = p + C.contains('playing'); if (key === said) return; said = key;
   let veil = 0;
@@ -584,7 +584,7 @@ let opened = null, pos = 0, last = 0, clock = 0, end = null, nextShot = 0, nextS
    legs: [where the playhead goes, seconds it takes]; free: how far a scene must have played before she can go on; rest: seconds to wait there */
 const stops = [
   {at: 0, free: 0},
-  {at: .285, legs: [[.165, 4], [.285, 3.2]], free: .25},                  // the city, which keeps turning
+  {at: .285, legs: [[.165, 4], [.285, 3.6]], free: .272, rest: .5},                  // the city, which keeps turning
   {at: .60, legs: [[.43, 3.4], [.54, 4.9], [.60, 4.6]], free: .597, rest: .5},        // held until the chocolate is hers
   {at: .92, legs: [[.755, 3.6], [.92, 5]], free: .905, rest: 1.5},        // held until Klang has popped up and waved
   {at: 1, legs: [[1, 1.4]], free: 2}];
